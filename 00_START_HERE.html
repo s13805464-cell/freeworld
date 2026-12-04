@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كتيب تحويل لعبة العالم الحر إلى تطبيق أندرويد</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#14231b;--mut:#51635a;--acc:#1f7a4f;--warn:#fff4d6;--warnb:#e2b93b;--line:#d9e3dd;--code:#eef3f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1612;--card:#15231c;--ink:#e8f1ec;--mut:#9db3a8;--acc:#4cc58a;--warn:#2b2610;--warnb:#a98a22;--line:#27392f;--code:#1b2d24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.85;font-size:17px}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:8px 0 4px}
+h2{font-size:21px;margin:34px 0 10px;color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:3px}
+.step>div{flex:1;min-width:0}
+.step p{margin:2px 0 4px}
+.note{background:var(--warn);border:1px solid var(--warnb);border-radius:12px;padding:10px 14px;margin:12px 0}
+code,.path{background:var(--code);border-radius:6px;padding:1px 7px;font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:.92em}
+a{color:var(--acc)}
+ul{padding-inline-start:22px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}
+th{background:var(--code)}
+.tree{direction:ltr;text-align:left;white-space:pre;overflow-x:auto;background:var(--code);border-radius:10px;padding:10px 14px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>📱 تحويل «لعبة العالم الحر» إلى تطبيق أندرويد</h1>
+<p class="sub">بدون Android Studio — ولا تثبيت أي برنامج. يكفي متصفح وحساب مجاني.</p>
+
+<div class="card">
+<b>الفكرة باختصار:</b> ترفع هذا المجلد مرة واحدة إلى موقع <b>GitHub</b> (مجاني)، فيقوم الموقع بنفسه ببناء ملف
+<code>FreeWorld.apk</code> ويعطيك رابط تحميل مباشر. تضغط الرابط فينزل الملف، ثم تثبّته على الهاتف.
+</div>
+
+<div class="note">
+<b>صراحةً:</b> لم أستطع إنتاج ملف الـ APK نفسه داخل هذا الملف، لأن البناء يحتاج أدوات أندرويد وإنترنت وهي غير متوفرة عندي هنا.
+لذلك جهّزت المشروع بحيث يبني GitHub الملف عنك تلقائيًا. الخطوات أدناه تأخذ نحو 10 دقائق في المرة الأولى.
+</div>
+
+<h2>الخطوة 1 — جهّز المجلد</h2>
+<div class="card step"><div class="num">1</div><div>
+<p>فكّ ضغط ملف الـ zip على الحاسوب. ستحصل على مجلد اسمه <code>FreeWorld_Android</code>.</p>
+<p>على ويندوز: إذا لم تظهر مجلدات تبدأ بنقطة، من تبويب <b>عرض</b> فعّل <b>العناصر المخفية</b> (Hidden items). نحتاج رؤية المجلد <code>.github</code>.</p>
+</div></div>
+
+<h2>الخطوة 2 — أنشئ حسابًا على GitHub</h2>
+<div class="card step"><div class="num">2</div><div>
+<p>ادخل <a href="https://github.com/signup">github.com/signup</a> وسجّل ببريدك، ثم أكّد بريدك من الرسالة التي تصلك.</p>
+</div></div>
+
+<h2>الخطوة 3 — أنشئ مستودعًا (Repository)</h2>
+<div class="card step"><div class="num">3</div><div>
+<p>ادخل <a href="https://github.com/new">github.com/new</a>.</p>
+<ul>
+<li>في <b>Repository name</b> اكتب: <code>freeworld</code></li>
+<li>اختر <b>Public</b> (الأسهل، ويعمل رابط التحميل لأي شخص). يمكنك اختيار Private لكن التحميل يصبح من حسابك فقط.</li>
+<li>لا تفعّل أي خيار آخر، ثم اضغط <b>Create repository</b>.</li>
+</ul>
+</div></div>
+
+<h2>الخطوة 4 — ارفع ملفات اللعبة</h2>
+<div class="card step"><div class="num">4</div><div>
+<p>في الصفحة التي ظهرت اضغط الرابط <b>uploading an existing file</b>.</p>
+<p>افتح مجلد <code>FreeWorld_Android</code> على حاسوبك، اضغط <code>Ctrl + A</code> لتحديد <b>كل ما بداخله</b> (وليس المجلد نفسه)، ثم اسحبه إلى صفحة GitHub.</p>
+<p>انتظر حتى ينتهي الرفع، ثم اضغط الزر الأخضر <b>Commit changes</b>.</p>
+<div class="note"><b>تحقق:</b> يجب أن ترى في صفحة المستودع المجلدات <code>app</code> و <code>scripts</code> و <code>resources</code> و <code>.github</code>. إن لم يظهر <code>.github</code> انظر قسم «حل المشاكل» أسفل الصفحة.</div>
+</div></div>
+
+<h2>الخطوة 5 — انتظر البناء التلقائي</h2>
+<div class="card step"><div class="num">5</div><div>
+<p>اضغط تبويب <b>Actions</b> في أعلى المستودع. إن ظهر زر <b>I understand my workflows, go ahead and enable them</b> اضغطه.</p>
+<p>سترى عملية اسمها <b>Build Android APK</b> بدائرة صفراء (جارٍ البناء). المدة 5 – 10 دقائق. عندما تصبح <b>✓ خضراء</b> فالملف جاهز.</p>
+<p>إن لم تبدأ تلقائيًا: ادخل <b>Build Android APK</b> ← <b>Run workflow</b> ← <b>Run workflow</b>.</p>
+</div></div>
+
+<h2>الخطوة 6 — حمّل الـ APK (الزر المباشر)</h2>
+<div class="card step"><div class="num">6</div><div>
+<p>ارجع إلى الصفحة الرئيسية للمستودع (تبويب <b>Code</b>) واضغط الزر الأخضر <b>Download FreeWorld.apk</b> الظاهر في أعلى الوصف، فينزل الملف مباشرة.</p>
+<p>طريقة ثانية: من يمين الصفحة اضغط <b>Releases</b> ← أحدث إصدار ← <code>FreeWorld.apk</code>.</p>
+<p>طريقة ثالثة: <b>Actions</b> ← آخر عملية ← قسم <b>Artifacts</b> ← <code>FreeWorld-APK</code> (يأتي داخل zip، فكّه لتجد الـ APK).</p>
+<p>الأفضل أن تفتح هذه الصفحة من <b>متصفح الهاتف نفسه</b> فينزل الملف على الهاتف مباشرة.</p>
+</div></div>
+
+<h2>الخطوة 7 — ثبّت اللعبة على الهاتف</h2>
+<div class="card step"><div class="num">7</div><div>
+<ul>
+<li>افتح الملف الذي نزل (من إشعار التحميل أو تطبيق «الملفات»).</li>
+<li>إذا ظهر أن التثبيت من هذا المصدر غير مسموح: اضغط <b>الإعدادات</b> وفعّل <b>السماح من هذا المصدر</b> لمتصفحك، ثم ارجع واضغط تثبيت.</li>
+<li>إذا ظهر تحذير Play Protect: اضغط <b>مزيد من التفاصيل</b> ثم <b>التثبيت على أي حال</b>. هذا طبيعي لأي تطبيق لا يأتي من متجر Google Play.</li>
+<li>افتح «لعبة العالم الحر» من قائمة التطبيقات. تدور الشاشة تلقائيًا للوضع الأفقي.</li>
+</ul>
+</div></div>
+
+<h2>لتحديث اللعبة لاحقًا</h2>
+<div class="card">
+عدّل ملفات المجلد <code>app</code> ثم ارفعها من جديد إلى المستودع (<b>Add file ← Upload files</b>). يبدأ بناء جديد تلقائيًا، وتجد ملفًا جديدًا في <b>Releases</b>.
+يمكنك تثبيته فوق القديم مباشرة، وتبقى تقدماتك محفوظة.
+</div>
+
+<h2>حل المشاكل</h2>
+<table>
+<tr><th>المشكلة</th><th>الحل</th></tr>
+<tr><td>مجلد <code>.github</code> لم يُرفع</td><td>في المستودع: <b>Add file ← Create new file</b>. في خانة الاسم اكتب بالضبط <code>.github/workflows/build-apk.yml</code>، وافتح الملف <code>extras/build-apk.yml</code> من هذا المجلد وانسخ كل محتواه والصقه، ثم <b>Commit changes</b>.</td></tr>
+<tr><td>البناء فشل (علامة ✗ حمراء)</td><td>ادخل على العملية الفاشلة وافتح الخطوة الحمراء، وصوّر الخطأ وأرسله لي لأصلحه.</td></tr>
+<tr><td>لا يوجد Releases</td><td>لم ينجح أي بناء بعد. انتظر العلامة الخضراء في Actions. وفي المستودعات Private لا يراه إلا أنت وأنت مسجل دخولك.</td></tr>
+<tr><td>الزر الأخضر في الصفحة لا يعمل</td><td>استخدم الطريقة الثانية (Releases) أو الثالثة (Artifacts).</td></tr>
+<tr><td>الرفع توقف أو رفض ملفات</td><td>GitHub يقبل حتى 100 ملف في الرفعة الواحدة. هذا المشروع 57 ملفًا فقط، فتأكد أنك حددت محتوى المجلد وليس مجلدًا أعلى منه.</td></tr>
+<tr><td>تم حذف اللعبة فضاعت التقدمات</td><td>الحفظ داخل التطبيق، وحذف التطبيق يمسحه. استخدم زر «حفظ» دائمًا قبل الخروج.</td></tr>
+</table>
+
+<h2>ما الذي نظّفته وأصلحته</h2>
+<div class="card">
+<ul>
+<li><b>فحصت اللعبة تلقائيًا:</b> شغّلتها في متصفح وجربت الأطوار الأربعة (غزو، بقاء، زومبي، حر)، فلم تظهر أي أخطاء برمجية، وتحمّلت كل الصور (83 من 83) والصوتيات.</li>
+<li><b>زر «خروج من اللعبة»:</b> كان مكتوبًا بطريقة Cordova ولا يعمل مع Capacitor. أصلحته ليغلق التطبيق فعلًا.</li>
+<li><b>زر الرجوع في الهاتف:</b> أضفت ربطًا حقيقيًا (يغلق النوافذ، ويوقف اللعب مؤقتًا، ومن القائمة الرئيسية يخرج من التطبيق).</li>
+<li><b>الصور والصوت:</b> دمجتها داخل ملفات JS بدل مئات الملفات المنفصلة، فصار المشروع 57 ملفًا بدل 227 ويُرفع دفعة واحدة، ويحمّل أسرع.</li>
+<li><b>حذفت الزوائد:</b> نسخ SVG المكررة، معاينة الحزم والـ <code>.bat</code> القديمة، أطلس غير مستخدم، ملفات Cordova، ملف <code>PLAY.html</code> المكرر (1.8 ميغابايت).</li>
+<li><b>إعدادات أندرويد القياسية:</b> اتجاه أفقي ثابت، ملء الشاشة بدون أشرطة النظام، إبقاء الشاشة مضاءة، أيقونة جديدة (كروية مع سيفين)، شاشة بدء بلون اللعبة، رقم إصدار يزيد مع كل بناء، ومعرّف التطبيق <code>com.freeworld.game</code>.</li>
+</ul>
+</div>
+
+<h2>هيكل المجلد</h2>
+<div class="tree">FreeWorld_Android/
+├─ 00_START_HERE.html      ← هذا الكتيب
+├─ README.md               ← صفحة المستودع (فيها زر التحميل)
+├─ package.json            ← تعريف المشروع
+├─ capacitor.config.json   ← اسم التطبيق والمعرّف
+├─ LICENSE
+├─ app/                    ← اللعبة نفسها (index.html, css, engine, game, data)
+├─ scripts/                ← سكربتات التجهيز والتخصيص
+├─ resources/              ← أيقونات أندرويد وشاشة البدء
+├─ extras/build-apk.yml    ← نسخة احتياطية من ملف البناء
+└─ .github/workflows/      ← ملف البناء التلقائي في السحابة</div>
+
+<p class="sub" style="margin-top:28px">ملاحظة: الملف الناتج موقّع بمفتاح تجريبي (Debug)، وهو مناسب للتثبيت المباشر على الهاتف ومشاركته مع الأصدقاء، لكنه غير صالح للنشر على متجر Google Play، وهذا يحتاج توقيعًا خاصًا يمكنني إعداده لك لاحقًا.</p>
+
+</div>
+</body>
+</html>

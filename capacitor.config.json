@@ -1,0 +1,9 @@
+{
+  "appId": "com.freeworld.game",
+  "appName": "لعبة العالم الحر",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0d1f17"
+  }
+}
